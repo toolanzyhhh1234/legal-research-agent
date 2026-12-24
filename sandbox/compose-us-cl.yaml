@@ -1,0 +1,25 @@
+# Docker sandbox for the citation-checking agent on Track C (US case law from the
+# Caselaw Access Project, data/corpus/us-cap), plus the CourtListener lookups for the
+# citations CAP lacks (legal_agent.data.courtlistener). The corpus, its catalog and the
+# cite command's code are mounted read-only. No network.
+services:
+  default:
+    build:
+      context: .
+      target: us
+    image: legal-research-agent-sandbox-us:1
+    init: true
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    volumes:
+      - ../data/corpus/us-cap:/corpus:ro
+      - ../indexes/us-cap.sqlite:/index/us-cap.sqlite:ro
+      - ../indexes/us-courtlistener.sqlite:/index/us-courtlistener.sqlite:ro
+      - ../src:/opt/legal-research-agent/src:ro
+    working_dir: /corpus
+    user: researcher
+    cpus: 1.0
+    mem_limit: 1g
+    pids_limit: 256

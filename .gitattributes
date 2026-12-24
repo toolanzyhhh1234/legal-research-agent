@@ -1,0 +1,2 @@
+# Keep preliminary planning and unverified model output out of source archives.
+docs/archive export-ignore

@@ -1,0 +1,25 @@
+# Docker sandbox for the Bash + search agent on Track B (OALC subset oalc-s1).
+# Same image as compose-search.yaml; the corpus, its index and the search
+# command's code are mounted read-only. No network.
+services:
+  default:
+    build:
+      context: .
+      target: search
+    image: legal-research-agent-sandbox-search:1
+    init: true
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    environment:
+      LEGAL_AGENT_CORPUS: oalc-s1
+    volumes:
+      - ../data/corpus/oalc-s1:/corpus:ro
+      - ../indexes/oalc-s1.sqlite:/index/oalc-s1.sqlite:ro
+      - ../src:/opt/legal-research-agent/src:ro
+    working_dir: /corpus
+    user: researcher
+    cpus: 1.0
+    mem_limit: 1g
+    pids_limit: 256

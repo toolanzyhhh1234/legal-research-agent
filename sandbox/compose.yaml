@@ -1,0 +1,21 @@
+# Docker sandbox for the Bash agent. The corpus is exported to
+# data/corpus/legal-rag-bench by the task and mounted read-only; the container
+# has no network and a read-only root filesystem with a small writable /tmp.
+services:
+  default:
+    build:
+      context: .
+      target: base
+    image: legal-research-agent-sandbox:1
+    init: true
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    volumes:
+      - ../data/corpus/legal-rag-bench:/corpus:ro
+    working_dir: /corpus
+    user: researcher
+    cpus: 1.0
+    mem_limit: 1g
+    pids_limit: 256

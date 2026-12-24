@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legal-research-agent"
+version = "0.1.0"
+description = "US legal citation verification and Australian legal retrieval experiments"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+dependencies = [
+    "datasets>=4",
+    "huggingface-hub>=1",
+    "inspect-ai>=0.3.290",
+    "mcp>=2.3",
+    "openai>=2",
+    "python-dotenv>=1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]  # long lines in prompt strings; code width is enforced by ruff format
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: uses the full Legal RAG Bench dataset from Hugging Face"]
+addopts = "-m 'not integration'"
